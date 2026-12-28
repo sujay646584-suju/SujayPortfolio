@@ -1,201 +1,163 @@
 import { ProjectItem } from '../types/portfolio';
 
-export const PROJECTS: ProjectItem[] = [
+export const FEATURED_PROJECTS: ProjectItem[] = [
+  {
+    slug: 'divyaseva',
+    title: 'DivyaSeva — Temple Seva & Home Pooja Booking Platform',
+    subtitle: 'Full-Stack Booking, Payment & Role-Based Operations System',
+    domain: 'Full-Stack Web · Payments & Workflows',
+    status: 'live',
+    statusLabel: 'Live Application',
+    summary:
+      'A full-stack temple seva and home pooja booking platform designed to simplify devotee registration, booking management and online payments through separate booking workflows and role-based dashboards.',
+    mainContribution:
+      'Engineered separate temple seva and home pooja booking workflows, 15-minute reservation locking, PostgreSQL booking/payment schemas, Razorpay signature & webhook verification, role-based dashboards, and WhatsApp Cloud API notifications.',
+    techStack: ['Python', 'Django', 'PostgreSQL', 'Razorpay', 'WhatsApp Cloud API'],
+    thumbnail: '/images/projects/divyaseva-home.png',
+    thumbnailAlt: 'DivyaSeva live temple seva booking platform interface',
+    liveUrl: 'https://65-1-58-28.sslip.io/',
+    problemStatement:
+      'Devotees booking temple sevas and home poojas often face fragmented manual coordination, double-booked time slots, unclear payment confirmation, and lack of structured communication across temple managers, partners, and priests.',
+    objectives: [
+      'Provide separate, clear booking workflows for temple sevas and home pooja requests.',
+      'Prevent concurrent double-booking through time-slot availability checks and reservation locking.',
+      'Ensure reliable, duplicate-free online payments with Razorpay signature and webhook verification.',
+      'Support role-based operational dashboards for customers, managers, temple partners, and priests.',
+    ],
+    architecture: [
+      'Python & Django server-rendered web application with modular workflow routing and multi-language support.',
+      'PostgreSQL relational schema modeling bookings, time slots, family devotee details, payments, refunds, and notifications.',
+      'Razorpay checkout integration backed by server-side signature verification, webhook handling, and idempotent payment processing.',
+      'WhatsApp Cloud API integration for automated booking confirmations and ritual updates.',
+    ],
+    methodology: [
+      {
+        title: 'Reservation Locking & Slot Integrity',
+        description:
+          'Implements time-slot availability management and 15-minute reservation locks so two devotees cannot claim the same slot simultaneously during checkout.',
+      },
+      {
+        title: 'Idempotent Razorpay Payment Processing',
+        description:
+          'Combines client-return signature verification with asynchronous Razorpay webhook verification and idempotency guards to prevent duplicate payment records.',
+      },
+      {
+        title: 'Role-Based Dashboards',
+        description:
+          'Dedicated views and permissions for customers, managers, temple partners, and priests to track bookings, assignments, and fulfillment status.',
+      },
+    ],
+    testing: [
+      'Automated Django test suite covering booking workflows, reservation locking, and payment state transitions.',
+      'Live HTTP 200 verification across core routes including campaign details, seva explorer, calendar, shop, and seva-on-demand.',
+    ],
+    screenshots: [
+      {
+        src: '/images/projects/divyaseva-home.png',
+        alt: 'DivyaSeva Live Application Homepage',
+        caption: 'Live DivyaSeva homepage showing featured seva campaign, navigation, and booking CTA.',
+      },
+    ],
+  },
   {
     slug: 'urban-heat-hotspot-detection',
-    title: 'Machine Learning-Based Urban Heat Hotspot Detection',
-    subtitle: 'Geospatial ML & Interactive Web Platform for Mysuru',
-    domain: 'Geospatial ML / Full-Stack',
-    status: 'completed_github',
-    statusLabel: 'Implementation & GitHub Published',
+    title: 'Mysuru Urban Heat Intelligence & Climate Action Platform',
+    academicTitle:
+      'Machine Learning-Based Urban Heat Hotspot Detection Using LST, NDVI and NDBI from Landsat Imagery',
+    subtitle: 'Geospatial ML Pipeline & Interactive 65-Ward Analytics Dashboard',
+    domain: 'Geospatial ML · FastAPI + React/TypeScript',
+    status: 'live_warmup',
+    statusLabel: 'Live Application (Render Cold-Start Note)',
+    statusNote:
+      'Frontend and FastAPI backend are live and verified across all dashboard views; initial requests after inactivity may take a few seconds while the free-tier Render API wakes up.',
     summary:
-      'Geospatial machine learning system identifying urban heat hotspots across Mysuru using 30m Landsat 8/9 imagery, FastAPI tile serving, and a React 18 + Leaflet interface.',
-    overview:
-      'Built an end-to-end geospatial analytics platform that processes pre-monsoon Landsat 8/9 Collection 2 Level-2 satellite acquisitions for Mysuru, India. A locked Random Forest classifier predicts LST-derived thermal hotspot reference labels using optical indices (NDVI and NDBI) while excluding Land Surface Temperature (LST) from model predictors to prevent target leakage.',
+      'Processed Landsat 8/9 Collection 2 Level-2 satellite imagery to analyze historical surface-heating patterns across all 65 Mysuru City Corporation wards, served through a FastAPI raster tile backend and React/TypeScript/Leaflet dashboard.',
+    mainContribution:
+      'Built the Landsat 8/9 processing pipeline (QA_PIXEL masking, LST, NDVI, NDBI), Random Forest hotspot classifier, multi-temporal persistence & Getis-Ord Gi* analysis, FastAPI XYZ tile server, and 65-ward React/Leaflet intelligence platform.',
     techStack: [
       'Python',
       'FastAPI',
-      'React 18',
+      'React',
       'TypeScript',
       'Leaflet',
-      'Tailwind CSS',
-      'Google Earth Engine',
-      'Rasterio',
-      'Docker',
+      'Random Forest',
+      'Landsat 8/9',
     ],
-    highlights: [
-      'Processed 8 pre-monsoon Landsat 8/9 scenes (April 1 – May 27, 2023) at 30m spatial resolution (EPSG:32643).',
-      'Trained a Random Forest Classifier (100 estimators, max_depth=5) using strictly NDVI and NDBI predictors.',
-      'Built dynamic XYZ 256x256 map tile streaming and zonal/hotspot statistics REST endpoints in FastAPI.',
-      'Integrated multi-layer interactive geospatial visualization in React 18, TypeScript, and Leaflet with Docker Compose support.',
-    ],
-    specifications: [
-      { label: 'Study Area', value: 'Mysuru, Karnataka, India' },
-      { label: 'Spatial Resolution', value: '30 m (UTM Zone 43N / EPSG:32643)' },
-      { label: 'Temporal Window', value: 'April 1 – May 27, 2023 (8 Acquisitions)' },
-      { label: 'Model', value: 'Random Forest (100 estimators, max_depth=5)' },
-      { label: 'Predictors', value: 'NDVI + NDBI only (LST excluded)' },
-      { label: 'Deployment Status', value: 'GitHub & Docker verified; live deployment not verified' },
-    ],
+    thumbnail: '/images/projects/urban-heat-lst.png',
+    thumbnailAlt: 'Mysuru Urban Heat Intelligence interactive LST raster map and ward boundaries',
+    liveUrl: 'https://mysuru-urban-heat-intelligence-fron.vercel.app/',
     githubUrl: 'https://github.com/sujay646584-suju/mysuru-urban-heat-intelligence',
     branch: 'sujay/mysuru-area-analysis',
-  },
-  {
-    slug: 'divyaseva',
-    title: 'DivyaSeva',
-    subtitle: 'Puja Booking, Devotee Registration & Payment Platform',
-    domain: 'Full-Stack Web / Payments',
-    status: 'in_progress',
-    statusLabel: 'In Progress (Phases 1–8 Done)',
-    summary:
-      'Django and PostgreSQL web platform for temple puja bookings and devotee registration featuring Razorpay payments and Meta WhatsApp Cloud API integration.',
-    overview:
-      'A full-stack religious service booking platform designed to manage structured puja registrations, online payments, and administrative workflows. Phases 1–8 of development are completed, with Phases 9–10 currently remaining.',
-    techStack: [
-      'Python',
-      'Django',
-      'PostgreSQL',
-      'Razorpay',
-      'Meta WhatsApp Cloud API',
-      'Git & GitHub',
+    apiDocsUrl: 'https://mysuru-urban-heat-api.onrender.com/docs',
+    problemStatement:
+      'Urban planners and civic bodies need ward-level spatial visibility into recurring surface-heat hotspots rather than coarse citywide averages, while avoiding target leakage when modeling thermal risk from optical land-cover indices.',
+    objectives: [
+      'Process multi-temporal Landsat 8/9 Collection 2 Level-2 scenes over Mysuru with QA_PIXEL cloud masking.',
+      'Derive Land Surface Temperature (LST), NDVI (vegetation), and NDBI (built-up) at 30m spatial resolution.',
+      'Train a Random Forest classifier using optical indices (NDVI, NDBI) while excluding LST from model predictors.',
+      'Analyze multi-temporal hotspot persistence and exploratory Getis-Ord Gi* spatial clustering across all 65 MCC wards.',
+      'Deliver an interactive web platform with dynamic raster tiles, ward rankings, and CSV/Excel/Print-to-PDF reports.',
     ],
-    highlights: [
-      'Individual Puja booking (₹551) and Family Puja booking (₹951, up to 4 members).',
-      'Optional Prasada add-on (₹150) with devotee registration and booking identification.',
-      'Razorpay payment gateway integration with payment status tracking.',
-      'Administrative management dashboard and Meta WhatsApp Cloud API integration.',
+    architecture: [
+      'Python FastAPI REST backend serving 35+ v1 endpoints including metadata, zonal/hotspot/persistence/Gi* statistics, 65-ward intelligence, and dynamic 256x256 XYZ PNG raster tiles.',
+      'React 18 + TypeScript + Tailwind CSS frontend with Leaflet interactive mapping over CARTO Voyager / OpenStreetMap basemaps and MCC ward boundary overlays.',
+      'Multi-view analytics covering Overview, LST, NDVI, NDBI, Hotspots (Probability & Classification), Persistence, Gi* Clustering, Ward Dashboard, Temporal Analysis, Planning, Reports, and Methodology.',
     ],
-    specifications: [
-      { label: 'Current Progress', value: 'Phases 1–8 Completed; Phases 9–10 Remaining' },
-      { label: 'Backend & DB', value: 'Python, Django, PostgreSQL' },
-      { label: 'Integrations', value: 'Razorpay, Meta WhatsApp Cloud API' },
+    dataSources: [
+      'Landsat 8/9 Collection 2 Level-2 Surface Reflectance & Surface Temperature imagery (30m spatial resolution, EPSG:32643).',
+      '8 pre-monsoon reference acquisitions (April 1 – May 27, 2023) plus 25 historical acquisitions (2024–2026) for temporal trend analysis.',
+      'Mysuru City Corporation (MCC) 65-ward administrative boundary polygons.',
     ],
-    verificationNote: 'Local directory inspection pending; details based on documented project scope.',
-  },
-  {
-    slug: 'mysurusos',
-    title: 'MysuruSOS',
-    subtitle: 'Android Emergency Response Application',
-    domain: 'Mobile / Android',
-    status: 'pending_verification',
-    statusLabel: 'Pending Verification',
-    summary:
-      'Android emergency response app connecting users with emergency services via SOS activation, live location sharing, alert logging, and SMS fallback.',
-    overview:
-      'Native Java Android application built to assist users during emergencies using Firebase cloud services, OpenStreetMap visualization, and device location APIs.',
-    techStack: [
-      'Java',
-      'Android XML',
-      'Firebase Auth',
-      'Firebase Firestore',
-      'Firebase Cloud Messaging',
-      'OpenStreetMap',
-      'FusedLocationProviderClient',
+    methodology: [
+      {
+        title: 'LST, NDVI & NDBI Derivation',
+        description:
+          'Applies QA_PIXEL cloud masking and scale factors to compute NDVI (vegetation density), NDBI (built-up intensity), and historical satellite-derived Land Surface Temperature (LST).',
+      },
+      {
+        title: 'Random Forest Classification (Predictor Decoupling)',
+        description:
+          'Random Forest classifier trained strictly on NDVI and NDBI optical predictors to estimate LST-derived thermal hotspot reference labels—excluding LST from input features to prevent target leakage.',
+      },
+      {
+        title: 'Hotspot Persistence & Getis-Ord Gi* Clustering',
+        description:
+          'Tracks multi-temporal hotspot recurrence across acquisitions and runs exploratory Getis-Ord Gi* spatial autocorrelation to distinguish chronic hotspots from coldspots.',
+      },
     ],
-    highlights: [
-      'SOS activation and emergency alert logging.',
-      'Real-time location sharing via LocationManager and FusedLocationProviderClient.',
-      'SMS fallback mechanism when an emergency call goes unanswered.',
+    findings: [
+      { metric: '65 MCC Wards', detail: 'Full ward-level comparison and ranking across Mysuru City Corporation.' },
+      { metric: '11.03 km² (8.37%)', detail: 'Persistent hotspots in the wider valid built-up analysis domain.' },
+      { metric: '2.41 km² (2.79%)', detail: 'Persistent hotspot area within MCC ward boundaries (rasterized area).' },
+      { metric: 'Ward 33 — Ajizsait Nagara', detail: '76.62% persistent hotspot coverage and 39.95°C mean LST.' },
+      { metric: 'Ward 32 & Ward 31', detail: '43.18% (Ward 32) and 38.70% (Ward 31) persistent hotspot coverage.' },
+      { metric: 'Ward 21 — Gangothri', detail: '33.67°C mean LST and 0.07% persistent hotspot coverage.' },
     ],
-    verificationNote: 'Project status and source code repository are pending verification.',
-  },
-  {
-    slug: 'shs-nati-ruchi',
-    title: "SH's ನಾಟಿ ರುಚಿ",
-    subtitle: 'AI-Powered Cloud Kitchen & Food Ordering Platform',
-    domain: 'Full-Stack Web',
-    status: 'pending_verification',
-    statusLabel: 'Pending Verification',
-    summary:
-      'Django-based cloud kitchen and online food ordering platform with shopping cart, order tracking, admin dashboard, WhatsApp integration, and AI food recommendations.',
-    overview:
-      'Web application supporting end-to-end food browsing, cart management, order tracking, administrative controls, and AI-powered meal recommendations.',
-    techStack: [
-      'Python',
-      'Django',
-      'HTML',
-      'CSS',
-      'Bootstrap',
-      'JavaScript',
-      'SQLite / PostgreSQL',
-      'Git',
+    findingsNote:
+      'Important: All temperature values represent historical satellite-derived Land Surface Temperature (LST) findings, not live ambient air-temperature readings.',
+    testing: [
+      'Backend Pytest API test suite and spatial holdout / historical transfer model evaluation.',
+      'Verified live production routes (Overview, LST, NDVI, NDBI, Hotspots, Persistence, Gi*, Ward Dashboard, Temporal, Planning, Reports, Methodology) and Swagger API docs.',
     ],
-    highlights: [
-      'Food menu, shopping cart, online ordering, and order tracking.',
-      'Admin dashboard, WhatsApp integration, and AI-powered food recommendations.',
+    limitations: [
+      'Free-tier Render backend experiences cold-start latency after periods of inactivity before returning live API telemetry.',
+      '30m Landsat resolution captures surface temperature patterns rather than street-level microclimate air temperature.',
     ],
-    verificationNote: 'Project status and source code repository are pending verification.',
-  },
-  {
-    slug: 'online-college-voting-system',
-    title: 'Online College Voting System',
-    subtitle: 'Java Web-Based Campus Election System',
-    domain: 'Java Web Application',
-    status: 'pending_verification',
-    statusLabel: 'Pending Verification',
-    summary:
-      'Web-based college voting system engineered using the Java EE Servlet/JSP stack with MySQL persistence on Apache Tomcat.',
-    overview:
-      'Server-side Java web application designed to digitize college election workflows using JSP views, Servlets, JDBC connectivity, and a MySQL relational database.',
-    techStack: ['Java', 'JSP', 'Servlets', 'JDBC', 'MySQL', 'Apache Tomcat'],
-    highlights: [
-      'Built on classic Java web architecture (JSP + Servlets + JDBC).',
-      'Backed by MySQL relational storage and Apache Tomcat servlet container.',
+    futureScope: [
+      'Always-warm backend hosting or pre-computed static tile CDN caching to eliminate cold-start delays.',
+      'Integration of higher-frequency Sentinel-2 / ECOSTRESS observations for finer temporal monitoring.',
     ],
-    verificationNote: 'Feature list, completion status, and source repository are pending verification.',
-  },
-  {
-    slug: 'ai-vault',
-    title: 'AI Vault',
-    subtitle: 'Multimodal AI System',
-    domain: 'Artificial Intelligence',
-    status: 'pending_verification',
-    statusLabel: 'Pending Verification',
-    summary:
-      'Multimodal AI system. Detailed features and architecture will be published after source code and documentation inspection.',
-    overview:
-      'A multimodal AI project currently staged in the portfolio inventory. Per accuracy guidelines, technical architecture and supported modalities will be added once the repository is inspected.',
-    techStack: ['Pending Source Verification'],
-    highlights: [
-      'Multimodal AI focus (distinct from ReportMaker).',
-      'Architecture and model stack pending source code inspection.',
+    screenshots: [
+      {
+        src: '/images/projects/urban-heat-lst.png',
+        alt: 'Mysuru Urban Heat Intelligence LST Map View',
+        caption: 'Interactive Land Surface Temperature (LST) raster overlay across Mysuru with 65 MCC ward boundaries.',
+      },
+      {
+        src: '/images/projects/urban-heat-wards.png',
+        alt: 'Mysuru Urban Heat Intelligence 65-Ward Ranking Dashboard',
+        caption: '65-ward comparison and ranking dashboard highlighting Ward 33 (Ajizsait Nagara) and Ward 21 (Gangothri).',
+      },
     ],
-    verificationNote: 'Source code and README inspection required before publishing technical details.',
-  },
-  {
-    slug: 'sales-dashboard-analysis',
-    title: 'Sales Dashboard Analysis',
-    subtitle: 'Data Analytics & Visualization Project',
-    domain: 'Data Analytics / BI',
-    status: 'pending_verification',
-    statusLabel: 'Pending Verification',
-    summary:
-      'Data analytics and dashboard project. Specific BI tools, dataset scope, and visualizations will be added after artifact verification.',
-    overview:
-      'A sales data analysis and dashboarding project. Exact tools, dataset metrics, and visual insights are withheld until the underlying dashboard files are verified.',
-    techStack: ['Pending Artifact Verification'],
-    highlights: [
-      'Focused on sales KPI analysis and interactive dashboard reporting.',
-      'Tools, dataset, and charts pending file verification.',
-    ],
-    verificationNote: 'Dashboard files and dataset details required before publishing findings.',
-  },
-  {
-    slug: 'reportmaker',
-    title: 'ReportMaker',
-    subtitle: 'Automated Project Inspection & Technical Reporting Tool',
-    domain: 'Developer Tooling / Automation',
-    status: 'pending_verification',
-    statusLabel: 'Pending Verification',
-    summary:
-      'Developer utility intended to inspect academic project folders, identify execution requirements, run authorized tests in a controlled environment, and generate technical reports.',
-    overview:
-      'Designed as a structured academic project analyzer (distinct from AI Vault) that inspects repository structure, determines setup/execution requirements, suggests and runs authorized tests safely, and compiles technical documentation.',
-    techStack: ['Pending Source Verification'],
-    highlights: [
-      'Project structure inspection and execution requirement identification.',
-      'Controlled test case suggestion/execution and automated technical report generation.',
-    ],
-    verificationNote: 'Implementation status and source code repository are pending verification.',
   },
 ];

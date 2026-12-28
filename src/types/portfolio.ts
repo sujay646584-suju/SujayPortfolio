@@ -1,32 +1,52 @@
-export type ProjectStatus =
-  | 'completed_github'
-  | 'in_progress'
-  | 'pending_verification';
+export type ProjectStatus = 'live' | 'live_warmup';
+
+export interface ProjectScreenshot {
+  src: string;
+  alt: string;
+  caption: string;
+}
 
 export interface ProjectItem {
   slug: string;
   title: string;
+  academicTitle?: string;
   subtitle: string;
   domain: string;
   status: ProjectStatus;
   statusLabel: string;
+  statusNote?: string;
   summary: string;
-  overview: string;
+  mainContribution: string;
   techStack: string[];
-  highlights: string[];
-  specifications?: { label: string; value: string }[];
+  thumbnail: string;
+  thumbnailAlt: string;
+  liveUrl?: string;
   githubUrl?: string;
   branch?: string;
-  liveUrl?: string;
-  verificationNote?: string;
+  apiDocsUrl?: string;
+  // Detailed case study sections
+  problemStatement: string;
+  objectives: string[];
+  architecture: string[];
+  dataSources?: string[];
+  methodology?: {
+    title: string;
+    description: string;
+  }[];
+  findings?: {
+    metric: string;
+    detail: string;
+  }[];
+  findingsNote?: string;
+  testing: string[];
+  limitations?: string[];
+  futureScope?: string[];
+  screenshots: ProjectScreenshot[];
 }
 
 export interface SkillGroup {
   category: string;
-  items: {
-    name: string;
-    projects: string[];
-  }[];
+  skills: string[];
 }
 
 export interface EducationItem {
@@ -34,6 +54,17 @@ export interface EducationItem {
   institution: string;
   location: string;
   period: string;
-  score?: string;
-  note?: string;
+}
+
+export interface ExperienceItem {
+  organization: string;
+  role: string;
+  period: string;
+  location: string;
+  highlights: string[];
+}
+
+export interface CertificationItem {
+  title: string;
+  issuer: string;
 }

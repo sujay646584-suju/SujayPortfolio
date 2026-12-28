@@ -8,7 +8,7 @@ import NotFoundPage from './pages/NotFoundPage';
 export default function App() {
   return (
     <BrowserRouter>
-      <div className="flex min-h-screen flex-col bg-navy-950 text-slate-100">
+      <div className="flex min-h-screen flex-col bg-slate-950 text-slate-100">
         <Navbar />
         <div className="flex-1">
           <Routes>
