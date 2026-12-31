@@ -5,7 +5,6 @@ import {
   Github,
   Linkedin,
   Mail,
-  MapPin,
 } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { FEATURED_PROJECTS } from '../data/projects';
@@ -20,23 +19,17 @@ export default function HomePage() {
       {/* SECTION 1 — MINIMAL HERO */}
       <section id="home" className="mx-auto max-w-6xl px-4 pb-16 pt-20 sm:px-6 sm:pb-24 sm:pt-28">
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35 }}
-          className="max-w-3xl"
+          transition={{ duration: 0.3 }}
+          className="max-w-2xl"
         >
-          <p className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-zinc-500">
-            <MapPin className="h-3.5 w-3.5 text-blue-600" />
-            {PROFILE.location}
-          </p>
-
-          <h1 className="mt-4 text-4xl font-bold tracking-tight text-zinc-950 sm:text-5xl lg:text-[54px] lg:leading-[1.08]">
-            {PROFILE.heroGreeting}{' '}
-            <span className="text-zinc-500">{PROFILE.heroHeadline}</span>
+          <h1 className="text-5xl font-bold tracking-tight text-zinc-950 sm:text-6xl lg:text-7xl">
+            Sujay.
           </h1>
 
-          <p className="mt-5 text-sm font-medium text-zinc-600 sm:text-base">
-            {PROFILE.heroRoleLine}
+          <p className="mt-4 text-sm text-zinc-500 sm:text-base">
+            Software Developer · Building practical digital products.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -51,7 +44,7 @@ export default function HomePage() {
               href="#contact"
               className="inline-flex items-center gap-2 rounded-lg border border-zinc-300 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-800 hover:border-zinc-950 transition-colors"
             >
-              Contact Me
+              Contact
             </a>
             <a
               href={PROFILE.contact.linkedin}
