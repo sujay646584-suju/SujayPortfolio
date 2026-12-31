@@ -121,6 +121,10 @@ export default function HomePage() {
                       <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
                       Mysuru Urban Heat (FastAPI + React + Random Forest)
                     </li>
+                    <li className="flex items-center gap-2">
+                      <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                      VidyaPath (Next.js 15 + Supabase + RLS)
+                    </li>
                   </ul>
                 </div>
                 <div>
@@ -168,7 +172,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 3 — FEATURED PROJECTS (Dark Slate-Navy Section — Strictly 2 Projects) */}
+      {/* SECTION 3 — FEATURED PROJECTS (Dark Slate-Navy Section — 3 Production Projects) */}
       <section
         id="projects"
         className="scroll-mt-16 border-t border-slate-800 bg-slate-950 py-20 text-slate-100"
@@ -182,13 +186,13 @@ export default function HomePage() {
               Production &amp; Research Projects
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
-              Two end-to-end systems demonstrating full-stack backend engineering,
-              payment reliability, geospatial machine learning, and interactive data
-              visualization.
+              Three end-to-end systems demonstrating full-stack backend engineering,
+              payment reliability, geospatial machine learning, EdTech platform
+              architecture, and interactive data visualization.
             </p>
           </div>
 
-          <div className="mt-10 grid gap-8 lg:grid-cols-2">
+          <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {FEATURED_PROJECTS.map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}

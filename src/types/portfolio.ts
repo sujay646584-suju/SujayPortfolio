@@ -39,6 +39,12 @@ export interface ProjectItem {
   }[];
   findingsNote?: string;
   testing: string[];
+  qaBreakdown?: {
+    category: string;
+    scope: string;
+    result: string;
+    status: string;
+  }[];
   limitations?: string[];
   futureScope?: string[];
   screenshots: ProjectScreenshot[];
