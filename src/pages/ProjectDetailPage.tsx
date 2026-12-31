@@ -256,9 +256,39 @@ export default function ProjectDetailPage() {
           {/* Testing */}
           <section className="mt-8 border-t border-slate-800 pt-8">
             <h2 className="text-lg font-bold text-white">
-              Testing &amp; Verification
+              Testing &amp; Quality Assurance
             </h2>
-            <ul className="mt-3 space-y-2">
+            {project.qaBreakdown && project.qaBreakdown.length > 0 && (
+              <div className="mt-4 overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/70">
+                <table className="w-full text-left text-xs">
+                  <thead className="border-b border-slate-800 bg-slate-900/90 font-mono uppercase text-slate-400">
+                    <tr>
+                      <th className="px-4 py-3">Category</th>
+                      <th className="px-4 py-3">Test Scope</th>
+                      <th className="px-4 py-3">Verified Result</th>
+                      <th className="px-4 py-3 text-right">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/80">
+                    {project.qaBreakdown.map((row) => (
+                      <tr key={row.category}>
+                        <td className="px-4 py-3 font-semibold text-white whitespace-nowrap">
+                          {row.category}
+                        </td>
+                        <td className="px-4 py-3 text-slate-300">{row.scope}</td>
+                        <td className="px-4 py-3 font-mono text-slate-200">{row.result}</td>
+                        <td className="px-4 py-3 text-right">
+                          <span className="inline-flex rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-300">
+                            {row.status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            <ul className="mt-4 space-y-2">
               {project.testing.map((t) => (
                 <li
                   key={t}
